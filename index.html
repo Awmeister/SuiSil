@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suicide Silence — Biografi, Discography &amp; Trivia</title>
+  <meta name="description" content="Mørk, metallisk og rød web-app om det amerikanske deathcore-band Suicide Silence: Bandbiografi, medlemmer, fuld discography, trivia og interaktiv quiz." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261208" />
+</head>
+<body>
+  <!-- Subtil metallisk støj og prik-baggrund som i reference-designet -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- Sticky topbar inspireret af videoens slanke header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" aria-label="Suicide Silence Forside">
+        <img src="assets/logo/suicide-silence-logo.png" alt="Suicide Silence logo" class="nav-logo-img" />
+      </a>
+
+      <nav class="main-nav" aria-label="Hovednavigation">
+        <a href="#biografi">Biografi</a>
+        <a href="#medlemmer">Medlemmer</a>
+        <a href="#galleri">Galleri</a>
+        <a href="#discography">Discography</a>
+        <a href="#trivia">Trivia</a>
+        <a href="#quiz">Quiz</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-pill btn-pill-red" id="open-player-modal" type="button">
+          <span class="dot-pulse" aria-hidden="true"></span>
+          <span>Lyt nu</span>
+        </button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Åbn menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <!-- Mobil navigation -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#biografi">Biografi</a>
+      <a href="#medlemmer">Medlemmer</a>
+      <a href="#galleri">Galleri</a>
+      <a href="#discography">Discography</a>
+      <a href="#trivia">Trivia</a>
+      <a href="#quiz">Quiz</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION: Store kondenserede overskrifter + 3D orbiterende kort & midtpunkt -->
+    <section class="hero-section">
+      <div class="container hero-container">
+        <div class="hero-logo-wrap">
+          <img src="assets/logo/suicide-silence-logo.png" alt="Suicide Silence" class="hero-logo-img" />
+        </div>
+        <p class="eyebrow-tag">RIVERSIDE, CALIFORNIEN · GRUNDLAGT 2002 · DEATHCORE</p>
+        <h1 class="hero-title">
+          <span class="title-metal">RÅ DEATHCORE</span>
+          <span class="title-crimson">UDEN NÅDE</span>
+        </h1>
+
+        <div class="hero-stage" id="hero-stage">
+          <!-- Glødende rød/metallisk aura bag midtpunktet -->
+          <div class="hero-aura" aria-hidden="true"></div>
+
+          <!-- Orbiterende 3D album/æra-kort -->
+          <div class="orbit-cards" aria-hidden="true">
+            <div class="orbit-card orbit-1" data-album="the-cleansing">
+              <div class="orbit-art" id="orbit-art-1"></div>
+              <span>2007 · The Cleansing</span>
+            </div>
+            <div class="orbit-card orbit-2" data-album="no-time-to-bleed">
+              <div class="orbit-art" id="orbit-art-2"></div>
+              <span>2009 · No Time to Bleed</span>
+            </div>
+            <div class="orbit-card orbit-3" data-album="the-black-crown">
+              <div class="orbit-art" id="orbit-art-3"></div>
+              <span>2011 · The Black Crown</span>
+            </div>
+            <div class="orbit-card orbit-4" data-album="graceless">
+              <div class="orbit-art" id="orbit-art-4"></div>
+              <span>2026 · Graceless</span>
+            </div>
+          </div>
+
+          <!-- Centralt mobil/app-mockup-kort med integreret mørk/rød lydafspiller -->
+          <div class="center-device" id="hero-device">
+            <div class="device-notch"></div>
+            <div class="device-screen">
+              <div class="device-topbar">
+                <span class="device-badge">LYDAFSPILLER</span>
+                <span class="device-year" id="hero-player-status">30 SEK PREVIEW</span>
+              </div>
+
+              <div class="audio-player-card" id="hero-player-card">
+                <div class="audio-player-top">
+                  <div class="audio-cover" id="hero-player-cover"></div>
+                  <div class="audio-meta">
+                    <strong id="hero-now-playing">You Only Live Once</strong>
+                    <span id="hero-player-album">The Black Crown (2011)</span>
+                    <div class="audio-eq" id="hero-eq" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="audio-controls-row">
+                  <button type="button" class="audio-play-btn" id="hero-play-btn" aria-label="Afspil eller pause">
+                    ▶
+                  </button>
+                  <div class="audio-progress-wrap" id="hero-progress-wrap" role="slider" aria-label="Spol i nummeret" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                    <div class="audio-progress-fill" id="hero-progress-fill"></div>
+                  </div>
+                  <span class="audio-time" id="hero-time">0:00 / 0:30</span>
+                </div>
+
+                <div class="audio-footer-row">
+                  <span class="audio-source-tag">Officiel lydpreview</span>
+                  <a id="hero-yt-link" href="https://www.youtube.com/results?search_query=Suicide+Silence+You+Only+Live+Once" target="_blank" rel="noopener noreferrer" class="audio-yt-ext">
+                    Se på YouTube ↗
+                  </a>
+                </div>
+                <audio id="hero-audio" preload="metadata"></audio>
+              </div>
+
+              <div class="device-chips">
+                <a href="#biografi" class="chip chip-active">Biografi</a>
+                <a href="#medlemmer" class="chip">Medlemmer</a>
+                <a href="#discography" class="chip">Albums</a>
+                <a href="#trivia" class="chip">Trivia</a>
+              </div>
+
+              <div class="device-quicklist" id="hero-quicklist" role="list" aria-label="Vælg nummer i afspilleren">
+                <!-- Udfyldes dynamisk fra data.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BIOGRAFI & HORISONTAL MEDLEMSRÆKKE (Video frame 00:02–00:05) -->
+    <section class="bio-section reveal" id="biografi">
+      <div class="container">
+        <div class="intro-callout">
+          <p>
+            Forestil dig et lille sideprojekt fra Riverside, Californien, der i 2002 eksploderede fra støvede øvelokaler og blev en af de mest toneangivende kræfter i moderne deathcore.
+          </p>
+          <span class="hairline-down" aria-hidden="true"></span>
+        </div>
+
+        <!-- Horisontal række af medlems-avatars/kort -->
+        <div class="member-strip" id="member-strip" role="listbox" aria-label="Vælg bandmedlem">
+          <!-- Udfyldes dynamisk fra data.js -->
+        </div>
+
+        <div class="bio-manifesto">
+          <h2 class="display-xl">Fra undergrund til deathcore-legende</h2>
+          <p class="manifesto-text">
+            Suicide Silence blev dannet i 2002 af guitaristerne Chris Garza og Rick Ash, bassisten Mike Bodkins, trommeslageren Josh Goddard samt vokalisterne Mitch Lucker og Tanner Womack. Efter at have slebet formen til gennem rå demoer og debut-EP'en i 2005, satte de genrestandarden med <em>The Cleansing</em> (2007), der blev Century Medias bedst sælgende debut nogensinde. Trods det tragiske tab af frontmand Mitch Lucker i 2012 rejste bandet sig med Eddie Hermida i front — og fortsætter gennem <em>Become the Hunter</em> (2020), <em>Remember... You Must Die</em> (2023) og deres ottende studiealbum <em>Graceless</em> (2026).
+          </p>
+
+          <div class="sticker-pill border-beam-panel" tabindex="0" data-beam-seed="1">
+            <div aria-hidden="true" class="mk-beam-glow"></div>
+            <div aria-hidden="true" class="mk-beam-ring"></div>
+            <span class="sticker-pill-label">Døbt i Riverside siden 2002 — tungere, mørkere og stadig ubøjelige.</span>
+          </div>
+        </div>
+
+        <!-- Tidslinje-milepæle i kompakt metallisk stil -->
+        <div class="timeline-grid" id="band-timeline">
+          <!-- Udfyldes dynamisk -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SPLIT BANNER + ROTERENDE VINYL MEDLEMSBIOGRAFIER (Video frame 00:06–00:11) -->
+    <section class="shatter-section reveal" id="medlemmer">
+      <div class="shatter-banner">
+        <div class="shatter-row"><span>BRYDER</span></div>
+        <div class="shatter-row shatter-offset"><span>GRÆNSERNE</span></div>
+        <div class="shatter-row"><span>FOR EKSTREM METAL</span></div>
+      </div>
+
+      <div class="vinyl-split-wrapper">
+        <div class="vinyl-tabs">
+          <button class="vinyl-tab is-active" data-era="current" type="button">Nuværende Besætning</button>
+          <button class="vinyl-tab" data-era="former" type="button">Tidligere og Ikoner</button>
+        </div>
+
+        <div class="vinyl-stage" id="vinyl-stage" data-era="current">
+          <div class="vinyl-watermark" aria-hidden="true" id="vinyl-watermark">BESÆTNING</div>
+
+          <div class="container vinyl-content">
+            <div class="vinyl-header">
+              <div>
+                <span class="vinyl-kicker" id="vinyl-kicker">AKTIV LINEUP · 2026</span>
+                <h2 class="display-lg" id="vinyl-heading">De Nuværende Kræfter</h2>
+                <p class="vinyl-sub" id="vinyl-sub">
+                  Klik på et medlem nedenfor eller i rækken ovenfor for at læse fuld biografi, rolle i bandet og musikalsk aftryk.
+                </p>
+              </div>
+              <div class="member-spotlight" id="member-spotlight">
+                <!-- Aktivt valgt medlemsbiografi udfyldes via JS -->
+              </div>
+            </div>
+
+            <div class="member-cards-grid" id="member-cards-grid">
+              <!-- Medlemskort for valgt kategori -->
+            </div>
+          </div>
+
+          <!-- Halvt-synlig roterende vinyl nederst ligesom i videoen -->
+          <div class="vinyl-disc-peek" aria-hidden="true">
+            <div class="vinyl-disc">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-label">
+                <span>SUICIDE</span>
+                <strong>SILENCE</strong>
+                <small>33⅓ RPM</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3B. BILLEDGALLERI: 3D PerspectiveGallery med 20 billeder -->
+    <section
+      class="gallery-section reveal"
+      id="galleri"
+      aria-roledescription="carousel"
+      aria-label="Billedgalleri"
+      tabindex="0"
+    >
+      <div class="container gallery-inner">
+        <span class="vinyl-kicker">20 KONCERT- OG BANDBILLEDER · 2010–2022</span>
+        <h2 class="display-xl">Bandet i aktion og på scenen</h2>
+        <p class="gallery-desc">
+          Før musen hen over billedrækken, brug piletasterne, eller klik på det midterste billede for at åbne i stor visning.
+        </p>
+
+        <div class="gallery-stage" id="gallery-stage">
+          <!-- 20 3D-kort indsættes dynamisk fra data.js -->
+        </div>
+
+        <div class="gallery-controls">
+          <button type="button" class="gallery-nav-btn" id="gallery-prev" aria-label="Forrige billede">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 6-6 6 6 6" />
+            </svg>
+          </button>
+          <p class="gallery-counter" id="gallery-counter" aria-live="polite">11 / 20</p>
+          <button type="button" class="gallery-nav-btn" id="gallery-next" aria-label="Næste billede">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 6 6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DISCOGRAPHY: STACKED HEADLINE + DEVICE PREVIEW + ACCORDIONS (Video frame 00:12–00:16) -->
+    <section class="disco-section reveal" id="discography">
+      <div class="container">
+        <div class="disco-intro">
+          <h2 class="stacked-three">
+            <span>Lyt</span>
+            <span class="arrow-line"><em class="red-arrow" aria-hidden="true">›</em> Udforsk</span>
+            <span>Overlev</span>
+          </h2>
+          <div class="disco-filters" role="group" aria-label="Filtrer udgivelser">
+            <button class="filter-btn is-active" data-filter="all" type="button">Alle (11)</button>
+            <button class="filter-btn" data-filter="studio" type="button">Studiealbums (8)</button>
+            <button class="filter-btn" data-filter="ep-live" type="button">EP &amp; Live (3)</button>
+          </div>
+        </div>
+
+        <div class="disco-grid">
+          <!-- Venstre kolonne: Interaktiv Album-afspiller / Preview-device -->
+          <aside class="disco-preview-col">
+            <div class="preview-device" id="album-preview">
+              <!-- Udfyldes af JS med valgt albumcover SVG, metadata, fuld tracklist + YouTube/Spotify links -->
+            </div>
+          </aside>
+
+          <!-- Højre kolonne: Videoens +/- accordion liste over alle udgivelser -->
+          <div class="disco-accordion-col">
+            <div class="accordion-list" id="disco-accordion">
+              <!-- Udfyldes dynamisk fra data.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TRIVIA COLLAGE + FOLD-UD FAKTA + INTERAKTIV QUIZ (Video frame 00:17–00:25) -->
+    <section class="trivia-section reveal" id="trivia">
+      <div class="container">
+        <!-- Flydende billedkort/ikoner omkring central overskrift som "Unite the Vibe" -->
+        <div class="vibe-collage">
+          <div class="float-badge float-tl">
+            <span class="plus-badge">+</span>
+            <strong>2 Vokalister</strong>
+            <small>Første live-show 2002</small>
+          </div>
+          <div class="float-badge float-tr">
+            <span class="tape-icon">🩸</span>
+            <strong>Sort Tjære-Video</strong>
+            <small>You Only Live Once</small>
+          </div>
+          <div class="float-badge float-bl">
+            <span class="horn-icon">🤘</span>
+            <strong>Salgsrekord</strong>
+            <small>Century Media 2007</small>
+          </div>
+          <div class="float-badge float-br">
+            <span class="plus-badge">+</span>
+            <strong>Mindekoncert</strong>
+            <small>Pomona Fox Theater</small>
+          </div>
+
+          <div class="vibe-center">
+            <h2 class="display-xl">Mørke Fakta<br />og Historier</h2>
+            <p>
+              Bag de knusende breakdowns gemmer der sig vilde anekdoter, kontroverser, gæsteoptrædener fra metalgiganterne og vendepunkter, der formede moderne deathcore.
+            </p>
+          </div>
+        </div>
+
+        <!-- "Not Just Listening" -> "Ikke Bare Musik" Accordion Trivia -->
+        <div class="trivia-accordion-block">
+          <h3 class="display-lg"><span class="txt-crimson">Ikke Bare</span> <span class="txt-white">Musik</span></h3>
+          <div class="accordion-list trivia-list" id="trivia-accordion">
+            <!-- Udfyldes dynamisk fra data.js -->
+          </div>
+        </div>
+
+        <!-- Interaktiv Deathcore Trivia Quiz -->
+        <div class="quiz-shell" id="quiz">
+          <div class="quiz-header">
+            <div>
+              <span class="vinyl-kicker">INTERAKTIV UDFORDRING</span>
+              <h3 class="display-md">Hvor godt kender du Suicide Silence?</h3>
+            </div>
+            <div class="quiz-scoreboard">
+              <div class="score-box">
+                <small>SPØRGSMÅL</small>
+                <strong id="quiz-progress">1 / 8</strong>
+              </div>
+              <div class="score-box score-box-red">
+                <small>SCORE</small>
+                <strong id="quiz-score">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-body" id="quiz-body">
+            <!-- Udfyldes af JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MASKERET KÆMPE-TEKST + INTERAKTIVE PILLER (Video frame 00:26–00:28) -->
+    <section class="masked-section reveal">
+      <div class="container">
+        <p class="masked-kicker">TAG KONTROL OVER LYDEN</p>
+        <div class="masked-word-wrap">
+          <div class="masked-word" aria-label="DEATHCORE">DEATHCORE</div>
+        </div>
+
+        <!-- Faldende/tumbende interaktive sang- og albumpiller -->
+        <div class="pill-pit" id="pill-pit" aria-label="Klik på et nummer eller album for at hoppe til det">
+          <!-- Udfyldes af JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. DUAL SPLIT CTA CARDS (Video frame 00:29–00:31) -->
+    <section class="split-cta-section reveal">
+      <div class="container">
+        <p class="split-kicker">SKABT AF KAOS, STÅL OG RØD VREDE</p>
+        <div class="split-cards">
+          <article class="split-card split-card-metal">
+            <h3>Dyk ned i<br />Lyden</h3>
+            <p>Stream officielle studiealbums, EP'er og ikoniske liveoptagelser direkte på Spotify og YouTube.</p>
+            <div class="split-actions">
+              <a href="https://open.spotify.com/artist/6HZr7Fs2VfV1PYHIwo8Ylc" target="_blank" rel="noopener noreferrer" class="btn-dark">Åbn Spotify</a>
+              <a href="https://www.youtube.com/@suicidesilence" target="_blank" rel="noopener noreferrer" class="btn-outline">YouTube Kanal</a>
+            </div>
+          </article>
+
+          <button class="bridge-pill" id="bridge-scroll-top" type="button">
+            Start forfra ↑
+          </button>
+
+          <article class="split-card split-card-red">
+            <h3>Mærk<br />Historien</h3>
+            <p>Udforsk alle medlemmer fra 2002 til i dag, lær de vildeste trivia-fakta og slå rekorden i quizzen.</p>
+            <div class="split-actions">
+              <a href="#medlemmer" class="btn-dark">Se Medlemmer</a>
+              <a href="#quiz" class="btn-outline-dark">Tag Quizzen</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. CONCENTRIC DARK-RING FOOTER (Video frame 00:32–00:34) -->
+  <footer class="radar-footer">
+    <div class="radar-rings" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="container footer-inner">
+      <div class="skull-stage">
+        <button class="footer-skull-btn" id="skull-trigger" type="button" aria-label="Klik på kraniet for at afspille eksplosion">
+          <img src="assets/logo/skull-horns.png" alt="Metal-kranie" class="footer-skull-img" />
+        </button>
+        <img src="" alt="" class="skull-explosion-gif" id="skull-explosion-gif" hidden aria-hidden="true" />
+      </div>
+      <h2 class="footer-title">For dem, der ånder<br />for tung metal</h2>
+      <button class="btn-pill btn-pill-red" id="footer-open-player" type="button">Åbn Spotify-afspiller</button>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#biografi">Biografi</a>
+        <a href="#medlemmer">Medlemmer</a>
+        <a href="#galleri">Galleri</a>
+        <a href="#discography">Discography</a>
+        <a href="#trivia">Trivia</a>
+        <a href="#quiz">Quiz</a>
+      </nav>
+
+      <div class="footer-bottom">
+        <span>Fan-hyldest &amp; leksikon om Suicide Silence (2002–2026)</span>
+        <div class="footer-socials">
+          <a href="https://open.spotify.com/artist/6HZr7Fs2VfV1PYHIwo8Ylc" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://www.youtube.com/@suicidesilence" target="_blank" rel="noopener noreferrer">YouTube</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SPOTIFY / YOUTUBE PLAYER MODAL -->
+  <div class="modal-backdrop" id="player-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="vinyl-kicker">DIREKTE STREAMING</span>
+          <h3 id="modal-title">Lyt til Suicide Silence</h3>
+        </div>
+        <button class="modal-close" id="close-player-modal" type="button" aria-label="Luk vindue">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-note">
+          Den indlejrede Spotify-afspiller kræver internetforbindelse. Hvis din browser blokerer embeds lokalt, så brug knapperne nedenfor.
+        </p>
+        <div class="spotify-embed-wrap">
+          <iframe
+            title="Suicide Silence Spotify Afspiller"
+            style="border-radius:12px;display:block;"
+            src="https://open.spotify.com/embed/artist/6HZr7Fs2VfV1PYHIwo8Ylc?utm_source=generator&theme=0"
+            width="100%"
+            height="352"
+            frameborder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+          </iframe>
+        </div>
+        <div class="modal-links">
+          <a href="https://open.spotify.com/artist/6HZr7Fs2VfV1PYHIwo8Ylc" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-red">Åbn fuld Spotify-side</a>
+          <a href="https://www.youtube.com/@suicidesilence" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-metal">Officiel YouTube-kanal</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERI LIGHTBOX MODAL -->
+  <div class="modal-backdrop" id="gallery-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-card">
+      <button class="modal-close lightbox-close" id="lightbox-close" type="button" aria-label="Luk billede">✕</button>
+      <div class="lightbox-media">
+        <button type="button" class="gallery-nav-btn lightbox-arrow" id="lightbox-prev" aria-label="Forrige billede">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 6-6 6 6 6" />
+          </svg>
+        </button>
+        <img id="lightbox-img" src="" alt="" />
+        <button type="button" class="gallery-nav-btn lightbox-arrow" id="lightbox-next" aria-label="Næste billede">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 6 6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-caption">
+        <div>
+          <h3 id="lightbox-title"></h3>
+          <p id="lightbox-subtitle"></p>
+        </div>
+        <span class="lightbox-count" id="lightbox-count"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js?v=20261207k" defer></script>
+  <script src="app.js?v=20261207k" defer></script>
+</body>
+</html>
