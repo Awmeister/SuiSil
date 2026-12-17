@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261217" />
+  <link rel="stylesheet" href="styles.css?v=20261217b" />
 </head>
 <body>
   <!-- Subtil metallisk støj og prik-baggrund som i reference-designet -->
@@ -416,6 +416,7 @@
 
   <!-- 8. CONCENTRIC DARK-RING FOOTER (Video frame 00:32–00:34) -->
   <footer class="radar-footer">
+    <canvas id="footer-fire-canvas" class="footer-fire-canvas" aria-hidden="true"></canvas>
     <div class="radar-rings" aria-hidden="true">
       <span></span><span></span><span></span><span></span>
     </div>
@@ -509,8 +510,8 @@
     </div>
   </div>
 
-  <script src="data.js?v=20261217" defer></script>
-  <script src="app.js?v=20261217" defer></script>
+  <script src="data.js?v=20261217b" defer></script>
+  <script src="app.js?v=20261217b" defer></script>
   <canvas id="fire-trail-canvas" class="fire-trail-canvas" aria-hidden="true"></canvas>
 </body>
 </html>

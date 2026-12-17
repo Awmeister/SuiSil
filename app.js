@@ -1350,6 +1350,151 @@
   }
 
   /* ------------------------------------------------------------
+     12. FOOTER DOOM-STYLE PIXEL FIRE (8px dyb blodrød/crimson ild)
+     ------------------------------------------------------------ */
+  function initFooterPixelFire() {
+    const footer = document.querySelector('.radar-footer');
+    const canvas = document.getElementById('footer-fire-canvas');
+    if (!footer || !canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const CELL = 8;
+    const STEP_MS = 42;
+    const mqReduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+    // 36 trin: gennemsigtig obsidian -> dyb kul/burgundy -> blodrød -> crimson glød
+    const palette = [];
+    for (let i = 0; i < 36; i += 1) {
+      if (i <= 2) {
+        palette.push(null);
+      } else {
+        const t = (i - 2) / 33;
+        const r = Math.round(28 + t * 204);
+        const g = Math.round(3 + Math.pow(t, 2.2) * 32);
+        const b = Math.round(7 + Math.pow(t, 1.8) * 34);
+        const a = (0.18 + Math.pow(t, 0.9) * 0.72).toFixed(2);
+        palette.push(`rgba(${r},${g},${b},${a})`);
+      }
+    }
+
+    let cols = 0;
+    let rows = 0;
+    let heat = new Uint8Array(0);
+    let onScreen = true;
+    let raf = 0;
+    let lastTick = 0;
+
+    function stepFire() {
+      for (let x = 0; x < cols; x += 1) {
+        heat[(rows - 1) * cols + x] = Math.random() < 0.08 ? 30 + Math.floor(Math.random() * 5) : 35;
+      }
+
+      for (let y = 1; y < rows; y += 1) {
+        const srcRow = y * cols;
+        const dstRow = (y - 1) * cols;
+        for (let x = 0; x < cols; x += 1) {
+          const srcHeat = heat[srcRow + x];
+          if (srcHeat === 0) {
+            heat[dstRow + x] = 0;
+            continue;
+          }
+          const rand = Math.floor(Math.random() * 3);
+          const wind = rand - 1;
+          const dstX = Math.max(0, Math.min(cols - 1, x + wind));
+          const cool = Math.random() < 0.42 ? 1 : 0;
+          const next = srcHeat - cool;
+          heat[dstRow + dstX] = next > 0 ? next : 0;
+        }
+      }
+    }
+
+    function drawFire() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let y = 0; y < rows; y += 1) {
+        const rowOff = y * cols;
+        for (let x = 0; x < cols; x += 1) {
+          const h = heat[rowOff + x];
+          const clr = palette[h];
+          if (!clr) continue;
+          ctx.fillStyle = clr;
+          ctx.fillRect(x * CELL, y * CELL, CELL, CELL);
+        }
+      }
+    }
+
+    function setupGrid() {
+      const w = footer.clientWidth || window.innerWidth;
+      const h = footer.clientHeight || 520;
+      canvas.width = w;
+      canvas.height = h;
+      cols = Math.max(1, Math.ceil(w / CELL));
+      rows = Math.max(1, Math.ceil(h / CELL));
+      heat = new Uint8Array(cols * rows);
+      for (let i = 0; i < 65; i += 1) {
+        stepFire();
+      }
+      drawFire();
+    }
+
+    setupGrid();
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(setupGrid);
+      ro.observe(footer);
+    } else {
+      window.addEventListener('resize', setupGrid);
+    }
+
+    const syncLoop = () => {
+      const reduced = Boolean(mqReduced && mqReduced.matches);
+      const hidden = document.visibilityState === 'hidden';
+      const shouldRun = !reduced && !hidden && onScreen;
+
+      if (!shouldRun) {
+        if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+        return;
+      }
+
+      if (!raf) {
+        lastTick = 0;
+        const loop = (now) => {
+          if (!lastTick) lastTick = now;
+          if (now - lastTick >= STEP_MS) {
+            lastTick = now;
+            stepFire();
+            drawFire();
+          }
+          raf = requestAnimationFrame(loop);
+        };
+        raf = requestAnimationFrame(loop);
+      }
+    };
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          onScreen = entries.some((e) => e.isIntersecting);
+          syncLoop();
+        },
+        { threshold: 0.02 }
+      );
+      io.observe(footer);
+    }
+
+    document.addEventListener('visibilitychange', syncLoop);
+    if (mqReduced && typeof mqReduced.addEventListener === 'function') {
+      mqReduced.addEventListener('change', syncLoop);
+    }
+
+    syncLoop();
+  }
+
+  /* ------------------------------------------------------------
      BOOT
      ------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', () => {
@@ -1369,5 +1514,6 @@
     initSkullExplosion();
     initPerspectiveGallery();
     initFireTrailCursor();
+    initFooterPixelFire();
   });
 })();
