@@ -618,7 +618,7 @@
     list.innerHTML = DATA.trivia
       .map(
         (item, idx) => `
-      <article class="acc-item ${idx === 0 ? 'is-open' : ''}">
+      <article class="acc-item ${idx === 0 ? 'is-open' : ''}" data-trivia-index="${idx}">
         <button type="button" class="acc-trigger" aria-expanded="${idx === 0}">
           <div class="acc-title-wrap">
             <span class="acc-year">${item.tag}</span>
@@ -642,6 +642,41 @@
         const willOpen = !item.classList.contains('is-open');
         item.classList.toggle('is-open', willOpen);
         btn.setAttribute('aria-expanded', String(willOpen));
+      });
+    });
+  }
+
+  let triviaHighlightTimer = 0;
+
+  function openTriviaFact(index) {
+    const list = document.getElementById('trivia-accordion');
+    if (!list) return;
+    const item = list.querySelector(`.acc-item[data-trivia-index="${index}"]`);
+    if (!item) return;
+
+    item.classList.add('is-open');
+    const trigger = item.querySelector('.acc-trigger');
+    if (trigger) trigger.setAttribute('aria-expanded', 'true');
+
+    list.querySelectorAll('.acc-item.is-highlighted').forEach((el) => {
+      el.classList.remove('is-highlighted');
+    });
+    item.classList.add('is-highlighted');
+    window.clearTimeout(triviaHighlightTimer);
+    triviaHighlightTimer = window.setTimeout(() => {
+      item.classList.remove('is-highlighted');
+    }, 1800);
+
+    item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function initTriviaFloatButtons() {
+    document.querySelectorAll('.float-beam-btn[data-trivia-index]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const index = Number(btn.dataset.triviaIndex);
+        if (!Number.isNaN(index)) {
+          openTriviaFact(index);
+        }
       });
     });
   }
@@ -1507,6 +1542,7 @@
     renderDiscographyAccordion();
     renderAlbumPreview();
     renderTriviaAccordion();
+    initTriviaFloatButtons();
     renderQuiz();
     renderPillPit();
     initUIControls();

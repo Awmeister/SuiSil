@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261217e" />
+  <link rel="stylesheet" href="styles.css?v=20261217f" />
 </head>
 <body>
   <!-- Subtil metallisk støj og prik-baggrund som i reference-designet -->
@@ -305,26 +305,34 @@
       <div class="container">
         <!-- Flydende billedkort/ikoner omkring central overskrift som "Unite the Vibe" -->
         <div class="vibe-collage">
-          <div class="float-badge float-tl">
-            <span class="plus-badge">+</span>
+          <button type="button" class="float-badge float-tl border-beam-panel float-beam-btn" data-beam-seed="1" data-trivia-index="0" aria-label="2 Vokalister, Første live-show 2002 — åbn trivia-fakta">
+            <div aria-hidden="true" class="mk-beam-glow"></div>
+            <div aria-hidden="true" class="mk-beam-ring"></div>
+            <span class="plus-badge" aria-hidden="true">+</span>
             <strong>2 Vokalister</strong>
             <small>Første live-show 2002</small>
-          </div>
-          <div class="float-badge float-tr">
-            <span class="tape-icon">🩸</span>
+          </button>
+          <button type="button" class="float-badge float-tr border-beam-panel float-beam-btn" data-beam-seed="2" data-trivia-index="3" aria-label="Sort Tjære-Video, You Only Live Once — åbn trivia-fakta">
+            <div aria-hidden="true" class="mk-beam-glow"></div>
+            <div aria-hidden="true" class="mk-beam-ring"></div>
+            <span class="tape-icon" aria-hidden="true">🩸</span>
             <strong>Sort Tjære-Video</strong>
             <small>You Only Live Once</small>
-          </div>
-          <div class="float-badge float-bl">
-            <span class="horn-icon">🤘</span>
+          </button>
+          <button type="button" class="float-badge float-bl border-beam-panel float-beam-btn" data-beam-seed="3" data-trivia-index="1" aria-label="Salgsrekord, Century Media 2007 — åbn trivia-fakta">
+            <div aria-hidden="true" class="mk-beam-glow"></div>
+            <div aria-hidden="true" class="mk-beam-ring"></div>
+            <span class="horn-icon" aria-hidden="true">🤘</span>
             <strong>Salgsrekord</strong>
             <small>Century Media 2007</small>
-          </div>
-          <div class="float-badge float-br">
-            <span class="plus-badge">+</span>
+          </button>
+          <button type="button" class="float-badge float-br border-beam-panel float-beam-btn" data-beam-seed="4" data-trivia-index="4" aria-label="Mindekoncert, Pomona Fox Theater — åbn trivia-fakta">
+            <div aria-hidden="true" class="mk-beam-glow"></div>
+            <div aria-hidden="true" class="mk-beam-ring"></div>
+            <span class="plus-badge" aria-hidden="true">+</span>
             <strong>Mindekoncert</strong>
             <small>Pomona Fox Theater</small>
-          </div>
+          </button>
 
           <div class="vibe-center">
             <h2 class="display-xl">Mørke Fakta<br />og Historier</h2>
@@ -511,7 +519,7 @@
   </div>
 
   <script src="data.js?v=20261217b" defer></script>
-  <script src="app.js?v=20261217b" defer></script>
+  <script src="app.js?v=20261217c" defer></script>
   <canvas id="fire-trail-canvas" class="fire-trail-canvas" aria-hidden="true"></canvas>
 </body>
 </html>

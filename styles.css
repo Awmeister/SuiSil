@@ -1791,6 +1791,11 @@ button.track-link {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(217, 20, 36, 0.14);
 }
 
+.acc-item.is-highlighted {
+  border-color: rgba(255, 56, 73, 0.9);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 34px rgba(255, 36, 56, 0.34);
+}
+
 .acc-trigger {
   width: 100%;
   display: flex;
@@ -1900,13 +1905,74 @@ button.track-link {
 
 .float-badge {
   position: absolute;
-  width: 170px;
-  padding: 0.85rem;
+  width: 176px;
+  padding: 0.9rem;
   border-radius: 18px;
-  background: linear-gradient(155deg, #212630, #101217);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.65);
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: linear-gradient(155deg, rgba(25, 29, 37, 0.96), rgba(11, 13, 17, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  isolation: isolate;
+  --mk-beam-a: 137.51deg;
+  --tilt: 0deg;
+  transform: rotate(var(--tilt));
   animation: floatBob 5.5s ease-in-out infinite;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.float-badge > :not(.mk-beam-ring):not(.mk-beam-glow) {
+  position: relative;
+  z-index: 1;
+}
+
+.float-beam-btn:hover,
+.float-beam-btn:focus-visible {
+  outline: none;
+  transform: rotate(var(--tilt)) translateY(-4px) scale(1.03);
+  border-color: rgba(255, 56, 73, 0.35);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.78), 0 0 30px rgba(217, 20, 36, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.float-beam-btn .mk-beam-ring,
+.float-beam-btn .mk-beam-glow {
+  border-radius: 18px;
+  background: conic-gradient(
+    from var(--mk-beam-a, 0deg),
+    transparent 0deg,
+    color-mix(in srgb, #990d1a 8%, transparent) 14deg,
+    color-mix(in srgb, #d91424 72%, transparent) 42deg,
+    #ff3849 54deg,
+    #ffffff 60deg,
+    color-mix(in srgb, #ff3849 38%, #ffffff) 64deg,
+    transparent 74deg,
+    transparent 188deg,
+    color-mix(in srgb, #cbd5e1 8%, transparent) 206deg,
+    color-mix(in srgb, #d91424 62%, transparent) 232deg,
+    #e5e7eb 244deg,
+    #ff3849 250deg,
+    transparent 262deg,
+    transparent 360deg
+  );
+}
+
+.float-beam-btn .mk-beam-ring {
+  padding: 2px;
+}
+
+.float-beam-btn .mk-beam-glow {
+  inset: -2px;
+  filter: blur(11px);
+  opacity: 0.42;
+  transition: opacity 0.25s ease;
+}
+
+.float-beam-btn:hover .mk-beam-glow,
+.float-beam-btn:focus-visible .mk-beam-glow {
+  opacity: 0.72;
 }
 
 .float-badge strong {
@@ -1916,6 +1982,7 @@ button.track-link {
 }
 
 .float-badge small {
+  display: block;
   color: var(--metal-muted);
   font-size: 0.74rem;
 }
@@ -1934,10 +2001,10 @@ button.track-link {
   font-weight: 700;
 }
 
-.float-tl { top: 0; left: 3%; transform: rotate(-7deg); }
-.float-tr { top: 10px; right: 3%; transform: rotate(8deg); animation-delay: -1.4s; }
-.float-bl { bottom: 0; left: 6%; transform: rotate(6deg); animation-delay: -2.6s; }
-.float-br { bottom: 6px; right: 5%; transform: rotate(-6deg); animation-delay: -3.8s; }
+.float-tl { top: 0; left: 3%; --tilt: -7deg; }
+.float-tr { top: 10px; right: 3%; --tilt: 8deg; animation-delay: -1.4s; }
+.float-bl { bottom: 0; left: 6%; --tilt: 6deg; animation-delay: -2.6s; }
+.float-br { bottom: 6px; right: 5%; --tilt: -6deg; animation-delay: -3.8s; }
 
 @keyframes floatBob {
   0%, 100% { translate: 0 0; }
