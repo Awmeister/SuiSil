@@ -11,6 +11,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'American Captain';
+  src: url('assets/fonts/AmericanCaptain.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg-obsidian: #070709;
   --bg-charcoal: #0e1014;
@@ -26,6 +34,7 @@
   --text-main: #f3f4f6;
   --text-dim: #a1a9b8;
   --font-display: 'Metal Lord', 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-nav: 'American Captain', 'Anton', sans-serif;
   --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --radius-lg: 24px;
@@ -139,13 +148,15 @@ button {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 1.6rem;
+  gap: 1.75rem;
 }
 
 .main-nav a {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--metal-muted);
+  font-family: var(--font-nav);
+  font-size: 1.24rem;
+  letter-spacing: 0.06em;
+  font-weight: 400;
+  color: var(--metal-bright);
   transition: color 0.2s ease;
 }
 
@@ -234,7 +245,10 @@ button {
 .mobile-nav a {
   padding: 0.65rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  font-weight: 500;
+  font-family: var(--font-nav);
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  font-weight: 400;
 }
 
 /* ============================================================
@@ -2357,10 +2371,12 @@ button.track-link {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 1.8rem;
+  gap: 2rem;
   margin: 2.5rem 0 2rem;
-  color: #cbd5e1;
-  font-size: 0.9rem;
+  color: #e2e8f0;
+  font-family: var(--font-nav);
+  font-size: 1.24rem;
+  letter-spacing: 0.06em;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
 }
 
