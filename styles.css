@@ -17,6 +17,7 @@
   font-weight: normal;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0000-007F, U+2000-206F;
 }
 
 :root {
@@ -746,11 +747,15 @@ section[id],
 }
 
 .intro-callout {
-  max-width: 560px;
+  max-width: 680px;
   margin: 0 auto 1.4rem;
   text-align: center;
-  font-size: 0.95rem;
-  color: var(--text-dim);
+  font-family: var(--font-nav);
+  font-size: 1.38rem;
+  line-height: 1.38;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: var(--metal-bright);
 }
 
 .hairline-down {
