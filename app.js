@@ -1167,6 +1167,189 @@
   }
 
   /* ------------------------------------------------------------
+     11. CRIMSON FIRE TRAIL CURSOR (Ildkugle-mus + klik-gnister)
+     ------------------------------------------------------------ */
+  function initFireTrailCursor() {
+    const canvas = document.getElementById('fire-trail-canvas');
+    if (!canvas) return;
+
+    const mqReduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    const mqTouchOnly = window.matchMedia ? window.matchMedia('(hover: none) and (pointer: coarse)') : null;
+    if ((mqReduced && mqReduced.matches) || (mqTouchOnly && mqTouchOnly.matches)) {
+      canvas.style.display = 'none';
+      return;
+    }
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const cfg = {
+      count: 5,
+      rise: 2,
+      size: 4,
+      pointerAnim: true,
+      pointerAlpha: 0.35,
+      pointerSizeMult: 1.5,
+      clickAnim: true,
+      clickEmberCount: 25
+    };
+
+    let particles = [];
+    let mx = 0;
+    let my = 0;
+    let hasMoved = false;
+    let pointerInside = false;
+    let raf = 0;
+
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const checkPointer = (cx, cy) =>
+      document
+        .elementsFromPoint(cx, cy)
+        .some(
+          (el) =>
+            ['BUTTON', 'INPUT', 'A', 'LABEL'].includes(el.tagName) ||
+            el.classList.contains('btn') ||
+            el.classList.contains('orbit-card') ||
+            el.classList.contains('tumble-pill')
+        );
+
+    class Flame {
+      constructor(x, y) {
+        this.x = x + (Math.random() - 0.5) * 8;
+        this.y = y;
+        this.vx = (Math.random() - 0.5) * 1.8;
+        this.vy = -(Math.random() * cfg.rise + 1.2);
+        this.life = 1;
+        this.decay = Math.random() * 0.028 + 0.016;
+        this.size = Math.random() * cfg.size + 4;
+        this.isEmber = false;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (!this.isEmber) {
+          this.vx += (Math.random() - 0.5) * 0.35;
+        } else {
+          this.vy += 0.06;
+        }
+        this.life -= this.decay;
+        this.size *= 0.968;
+      }
+
+      draw(c, isPointer) {
+        const hue =
+          this.life > 0.62
+            ? 14 - (1 - this.life) * 20
+            : this.life > 0.24
+              ? 355
+              : 350;
+        const sat = this.life > 0.24 ? 100 : Math.max(0, (this.life / 0.24) * 70);
+        const lit = this.life > 0.62 ? 56 + this.life * 20 : this.life > 0.24 ? 44 + this.life * 12 : 28;
+
+        c.save();
+        let alpha = Math.max(0, this.life * 0.92);
+        let currentSize = Math.max(0.1, this.size);
+
+        if (cfg.pointerAnim && isPointer && !this.isEmber) {
+          alpha *= cfg.pointerAlpha;
+          currentSize *= cfg.pointerSizeMult;
+        }
+
+        c.globalAlpha = alpha;
+        c.fillStyle = `hsl(${hue},${sat}%,${lit}%)`;
+        c.shadowColor = `hsl(355,100%,52%)`;
+        c.shadowBlur = 14;
+        c.beginPath();
+        c.arc(this.x, this.y, currentSize, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      }
+    }
+
+    const onMove = (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      hasMoved = true;
+      pointerInside = true;
+    };
+
+    const onLeave = () => {
+      pointerInside = false;
+    };
+
+    const onClick = (e) => {
+      if (!cfg.clickAnim) return;
+      mx = e.clientX;
+      my = e.clientY;
+      hasMoved = true;
+      for (let i = 0; i < cfg.clickEmberCount; i += 1) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4.5 + 2.0;
+        const ember = new Flame(mx, my);
+        ember.vx = Math.cos(angle) * speed;
+        ember.vy = Math.sin(angle) * speed - 1.0;
+        ember.decay = Math.random() * 0.035 + 0.015;
+        ember.size = Math.random() * 5 + 3;
+        ember.isEmber = true;
+        particles.push(ember);
+      }
+    };
+
+    window.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseleave', onLeave);
+    window.addEventListener('click', onClick);
+
+    const loop = () => {
+      if (mqReduced && mqReduced.matches) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.style.display = 'none';
+        raf = 0;
+        return;
+      }
+
+      if (document.visibilityState === 'hidden') {
+        raf = requestAnimationFrame(loop);
+        return;
+      }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const isPointer = hasMoved && pointerInside && cfg.pointerAnim && checkPointer(mx, my);
+      if (hasMoved && pointerInside) {
+        for (let i = 0; i < cfg.count; i += 1) {
+          particles.push(new Flame(mx, my));
+        }
+      }
+
+      particles = particles.filter((p) => p.life > 0);
+      particles.forEach((p) => {
+        p.update();
+        p.draw(ctx, isPointer);
+      });
+
+      raf = requestAnimationFrame(loop);
+    };
+
+    raf = requestAnimationFrame(loop);
+
+    if (mqReduced && typeof mqReduced.addEventListener === 'function') {
+      mqReduced.addEventListener('change', (e) => {
+        if (!e.matches && !raf) {
+          canvas.style.display = 'block';
+          raf = requestAnimationFrame(loop);
+        }
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------
      BOOT
      ------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', () => {
@@ -1185,5 +1368,6 @@
     initBorderBeamPanels();
     initSkullExplosion();
     initPerspectiveGallery();
+    initFireTrailCursor();
   });
 })();
